@@ -31,7 +31,7 @@ one can always reduce the model by the constant value being the maxium-absolute
 | Domain                |                                                   | D         |
 | Domain element type   | Uncompressed type, uncompressed data type         | τ_D       |
 | Offset type           | Compressed type                                   | τ_c       |
-| Column length         | Single bitmap length, uncompressed data length    | n         |
+| Column length         | data length                                       | n         |
 | Maximum offset        |                                                   | ω         |
 | Model space dimension | Model function space dimension, number of model coefficients | m         |
 | Segment length        | Baselining period                                 | s         |
