@@ -1,10 +1,10 @@
 | Table of contents|
 |:----------------|
-|- [How can I reproduce the experimental results in your paper?](#how-can-i-reproduce-the-experimental-results-in-your-paper-)<br> - [Why doesn't Giddy support compression scheme [X]?](#why-doesn-t-giddy-support-compression-scheme--x--)<br> - [Are the performance figures you present in your paper supposed to be optimal for these schemes?](#are-the-performance-figures-you-present-in-your-paper-supposed-to-be-optimal-for-these-schemes-)<br> - [In your published results, Why is the speedup using scheme [Y] so poor?](#in-your-published-results--why-is-the-speedup-using-scheme--y--so-poor-)<br> - [I know how transmit then decompress. How do I transmit and decompress simultaneously?](#i-know-how-transmit-then-decompress-how-do-i-transmit-and-decompress-simultaneously-)|
+|- [How can I reproduce the experimental results in your paper?](#q01)<br> - [Why doesn't Giddy support compression scheme [X]?](#q02)<br> - [Are the performance figures you present in your paper supposed to be optimal for these schemes?](#q03)<br> - [In your published results, Why is the speedup using scheme [Y] so poor?](#q04)<br> - [I know how transmit then decompress. How do I transmit and decompress simultaneously?](#q05)|
 
 (The questions are answered in the first person while I - Eyal - am the only developer/maintainer.)
 
-## How can I reproduce the experimental results in your paper?
+## <a name="q01"></a> How can I reproduce the experimental results in your paper? 
 
 Ah, good question. For now here's a sketchy description; later on I'll flesh things out.
 
@@ -21,8 +21,7 @@ Again, I realize this is rather sketchy. Please contact me if you get stuck in a
 
 Note: You can't use another version of MonetDB, since my kernel testbench (or rather, its MonetDB persisted storage reader library) only supports that version, for now.
 
-
-## Why doesn't Giddy support compression scheme [X]?
+## <a name="q02"></a> Why doesn't Giddy support compression scheme [X]?
 
 The possible reasons are:
 
@@ -33,7 +32,7 @@ The possible reasons are:
 
 and they are in decreasing order of likelyhood!
 
-## Are the performance figures you present in your paper supposed to be optimal for these schemes?
+## <a name="q03"></a> Are the performance figures you present in your paper supposed to be optimal for these schemes?
 
 Generally speaking, no. 
 
@@ -41,13 +40,13 @@ For some schemes, the speed is not very far (in multiplicative terms) from the t
 
 For other schemes - including but not limited to RLE, RPE and BITMAP - I'm sure that further improvement is possible, for many or even all input distributions.
 
-## In your published results, Why is the speedup using scheme [Y] so poor?
+## <a name="q04"></a> In your published results, Why is the speedup using scheme [Y] so poor?
 
 It's either a  [[known issue|https://github.com/eyalroz/libgiddy/issues]] which has not bee resolved yet (which could be a bug or inefficiency of some kind), or it's the GPU hardware which limits the decompression speed.
 
 If you're looking at performance in terms of total time for transmission and decompression, remember that the compression ratio determines a lot, regardless of whether decompression is fast or slow
 
-## I know how transmit then decompress. How do I transmit and decompress simultaneously?
+## <a name="q05"></a> I know how transmit then decompress. How do I transmit and decompress simultaneously?
 
 That is not a capability that the library itself provides. The point is to transmit some chunks or segments of the data while decompressing others; GPUs do not support a proper pipeline in which data coming in on the PCIe bus immediately goes into processing cores rather than through global device memory.
 
