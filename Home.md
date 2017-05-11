@@ -1,3 +1,8 @@
 Welcome to the libgiddy wiki!
 
-For now, this wiki will contain descriptions of the various compression schemes the library supports. If you feel additional content would be useful - let [me](mailto:eyalroz@technion.ac.il) know.
+For now, this wiki contains two kinds of pages:
+
+* Descriptions of the various compression schemes the library supports. 
+* An [[FAQ|FAQ\\ (Frequently Asked Questions) page.
+
+If you feel additional content would be useful - let [me](mailto:eyalroz@technion.ac.il) know. Remember there's also the [[issues page|https://github.com/eyalroz/libgiddy/issues]].
