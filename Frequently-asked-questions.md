@@ -1,6 +1,6 @@
 | Table of contents|
 |:----------------|
-|- [Why doesn't Giddy support compression scheme [X]?](#why-doesn-t-giddy-support-compression-scheme--x--)<br> - [Are the performance figures you present in your paper supposed to be optimal for these schemes?](#are-the-performance-figures-you-present-in-your-paper-supposed-to-be-optimal-for-these-schemes-)<br> - [In your published results, Why is the speedup using scheme Y so poor?](#in-your-published-results--why-is-the-speedup-using-scheme-y-so-poor-)<br> - [I know how transmit then decompress. How do I transmit and decompress simultaneously?](#i-know-how-transmit-then-decompress-how-do-i-transmit-and-decompress-simultaneously-)|
+|- [How can I reproduce the experimental results in your paper?](#how-can-i-reproduce-the-experimental-results-in-your-paper-)<br> - [Why doesn't Giddy support compression scheme [X]?](#why-doesn-t-giddy-support-compression-scheme--x--)<br> - [Are the performance figures you present in your paper supposed to be optimal for these schemes?](#are-the-performance-figures-you-present-in-your-paper-supposed-to-be-optimal-for-these-schemes-)<br> - [In your published results, Why is the speedup using scheme [Y] so poor?](#in-your-published-results--why-is-the-speedup-using-scheme--y--so-poor-)<br> - [I know how transmit then decompress. How do I transmit and decompress simultaneously?](#i-know-how-transmit-then-decompress-how-do-i-transmit-and-decompress-simultaneously-)|
 
 (The questions are answered in the first person while I - Eyal - am the only developer/maintainer.)
 
@@ -41,7 +41,7 @@ For some schemes, the speed is not very far (in multiplicative terms) from the t
 
 For other schemes - including but not limited to RLE, RPE and BITMAP - I'm sure that further improvement is possible, for many or even all input distributions.
 
-## In your published results, Why is the speedup using scheme Y so poor?
+## In your published results, Why is the speedup using scheme [Y] so poor?
 
 It's either a  [[known issue|https://github.com/eyalroz/libgiddy/issues]] which has not bee resolved yet (which could be a bug or inefficiency of some kind), or it's the GPU hardware which limits the decompression speed.
 
