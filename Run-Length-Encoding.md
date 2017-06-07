@@ -18,9 +18,6 @@ This scheme's shorthand designator is `RLE`.
 | Run index type        |                                                   | τ_r       |
 | Segment length        |                                                   | s         |
 
-//UncompressedIndexSize, unsigned UncompressedSize, unsigned RunLengthSize, unsigned RunIndexSize>
-
-
 ## Memory layout
 
 As with most schemes targetted at a GPU, RLE also uses an SoA (structure-of-arrays) layout. So while a run is characterized by a tuple (value, length) and a segment anchor by a tuple (run index, offset within that run) - the kernel takes 4 arrays:
